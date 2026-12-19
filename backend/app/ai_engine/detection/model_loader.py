@@ -215,7 +215,11 @@ class OpenCVYuNetFaceModel:
             arr = np.array(img)
             bgr = self._cv2.cvtColor(arr, self._cv2.COLOR_RGB2BGR)
         elif isinstance(img, np.ndarray):
-            bgr = img if img.ndim == 3 else self._cv2.cvtColor(img, self._cv2.COLOR_GRAY2BGR)
+            bgr = (
+                self._cv2.cvtColor(img, self._cv2.COLOR_RGB2BGR)
+                if img.ndim == 3
+                else self._cv2.cvtColor(img, self._cv2.COLOR_GRAY2BGR)
+            )
         else:
             return None, None, None
 

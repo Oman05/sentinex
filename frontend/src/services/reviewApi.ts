@@ -38,32 +38,32 @@ export const listReviewEvents = async (filters?: Filters, limit = 50, offset = 0
 };
 
 export const getReviewEvent = async (id: number): Promise<ReviewEventDetail> => {
-  const response = await api.get(`/reviews/${id}`);
+  const response = await api.get(`/review/events/${id}`);
   return response.data;
 };
 
 export const startReview = async (id: number, notes?: string): Promise<ReviewEventDetail> => {
-  const response = await api.post(`/reviews/${id}/start`, { notes });
+  const response = await api.post(`/review/events/${id}/start`, { notes });
   return response.data;
 };
 
 export const submitDecision = async (id: number, payload: ReviewDecisionRequest): Promise<ReviewEventDetail> => {
-  const response = await api.post(`/reviews/${id}/decision`, payload);
+  const response = await api.post(`/review/events/${id}/decision`, payload);
   return response.data;
 };
 
 export const requestEvidence = async (id: number, payload: EvidenceRequestPayload): Promise<ReviewEventDetail> => {
-  const response = await api.post(`/reviews/${id}/evidence`, payload);
+  const response = await api.post(`/review/events/${id}/evidence-request`, payload);
   return response.data;
 };
 
 export const assignEvent = async (id: number, examiner_user_id: number, notes?: string): Promise<ReviewEventDetail> => {
-  const response = await api.post(`/reviews/${id}/assign`, { examiner_user_id, notes });
+  const response = await api.post(`/review/events/${id}/assign`, { examiner_user_id, notes });
   return response.data;
 };
 
 export const getReviewHistory = async (id: number): Promise<ReviewHistory> => {
-  const response = await api.get(`/reviews/${id}/history`);
+  const response = await api.get(`/review/events/${id}/history`);
   return response.data;
 };
 
@@ -83,7 +83,7 @@ export const updateTask = async (taskId: number, payload: { status?: string; ass
 };
 
 export const getTrackHistory = async (eventId: number): Promise<TrackHistory | null> => {
-  const response = await api.get(`/reviews/${eventId}/tracks`);
+  const response = await api.get(`/review/events/${eventId}/track-history`);
   return response.data;
 };
 

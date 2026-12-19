@@ -447,7 +447,8 @@ async def _mjpeg_generator(camera: Camera, user: User):
         annotated = frame.copy()
         try:
             if face_model is not None:
-                boxes, probs, _ = face_model.detect(frame, landmarks=False)
+                rgb_frame = cv2.cvtColor(frame, cv2.COLOR_BGR2RGB)
+                boxes, probs, _ = face_model.detect(rgb_frame, landmarks=False)
                 if boxes is not None and len(boxes):
                     detections = []
                     for b, p in zip(boxes, (probs if probs is not None else [])):

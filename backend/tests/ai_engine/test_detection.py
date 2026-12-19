@@ -365,6 +365,23 @@ class TestPersonDetectionSchema:
 
 class TestModelLoader:
 
+    def test_yunet_fallback_converts_rgb_array_to_bgr(self):
+        import cv2
+        from app.ai_engine.detection.model_loader import OpenCVYuNetFaceModel
+
+        model = OpenCVYuNetFaceModel.__new__(OpenCVYuNetFaceModel)
+        model._cv2 = cv2
+        model._current_size = (320, 320)
+        model._detector = MagicMock()
+        model._detector.detect.return_value = (0, None)
+        rgb_frame = np.zeros((320, 320, 3), dtype=np.uint8)
+        rgb_frame[0, 0] = (255, 0, 0)
+
+        model.detect(rgb_frame)
+
+        passed_frame = model._detector.detect.call_args.args[0]
+        assert passed_frame[0, 0].tolist() == [0, 0, 255]
+
     def test_get_loaded_models_returns_list(self):
         from app.ai_engine.detection.model_loader import get_loaded_models
         result = get_loaded_models()
